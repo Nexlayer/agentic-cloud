@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in the Nexlayer MCP, CLI, dashboard, deploys or inference doesn't work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Coding agents: use the MCP tool `nexlayer_submit_issue` instead of this form.
+        Never paste secret values (API keys, tokens, passwords). Security problems go to SECURITY.md, not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - MCP server
+        - CLI
+        - Dashboard
+        - Deploys / infrastructure
+        - Custom domains
+        - Inference
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: The agent and version you were using, or "none".
+      placeholder: Claude Code 2.1
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: Claude Opus 5.5
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or command
+      placeholder: nexlayer_deploy / nexlayer ship --json
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      description: As in nexlayer.yaml. Leave empty if it isn't about one app.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, what happened instead, and the exact error or the `--json` line.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Steps, and your nexlayer.yaml with secret values removed.
+      render: markdown

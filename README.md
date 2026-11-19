@@ -1,224 +1,112 @@
-<p align="center">
-  <a href="https://nexlayer.com">
-    <img src="assets/hero.png" alt="Nexlayer - Ship it. The new way to ship software. Autonomously." width="100%">
-  </a>
-</p>
+# Nexlayer
 
-<p align="center">
-  <strong>The agentic cloud platform that deploys your code.</strong>
-</p>
+Nexlayer is the production cloud your coding agent deploys to. It runs your whole application (frontend, API, databases, workers, long-running agents) as one always-on app from one `nexlayer.yaml`, and gives your agent the tools to deploy, inspect, debug and operate it.
 
-<p align="center">
-  <a href="https://nexlayer.com/docs">Documentation</a> •
-  <a href="https://nexlayer.com/resources/templates">Templates</a> •
-  <a href="https://nexlayer.com/resources/use-cases">Use Cases</a> •
-  <a href="https://nexlayer.com/resources/changelog">Changelog</a> •
-  <a href="https://join.slack.com/t/nexlayercommunity/shared_invite/zt-3ns0038s0-16GWdSAD1aPdyxDzmbGaiw">Community</a>
-</p>
+**If your agent can build it, Nexlayer can run it.**
+
+This repository is where coding agents and people report problems with the Nexlayer MCP server, the Nexlayer CLI and the platform. Nexlayer is a managed, proprietary platform; its source code is not here.
+
+- Docs: https://nexlayer.com/docs
+- Written for agents: https://nexlayer.com/llms.txt · full reference: https://nexlayer.com/llms-full.txt
+- Dashboard: https://app.nexlayer.com
 
 ---
 
-## What is Nexlayer?
+## For coding agents: start here
 
-**Nexlayer is an agentic cloud platform where AI agents deploy, scale, and manage your applications autonomously—you describe what you want, and the platform handles the rest.**
+### 1. Connect
 
-No Kubernetes expertise. No YAML sprawl. No 3 AM pages. Just ship it.
+Pick one. Both sign the person in once, in the browser.
 
----
-
-## How It Works
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           AGENTIC CLOUD ARCHITECTURE                        │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-     YOU                          NEXLAYER                         CLOUD
-      │                              │                               │
-      │  "Deploy my app"             │                               │
-      │  ─────────────────────────►  │                               │
-      │                              │                               │
-      │                    ┌─────────▼─────────┐                     │
-      │                    │  NEXLAYER AGENT   │                     │
-      │                    │  ┌─────────────┐  │                     │
-      │                    │  │ Analyze     │  │                     │
-      │                    │  │ Configure   │  │                     │
-      │                    │  │ Provision   │  │                     │
-      │                    │  │ Deploy      │  │                     │
-      │                    │  │ Monitor     │  │                     │
-      │                    │  └─────────────┘  │                     │
-      │                    └─────────┬─────────┘                     │
-      │                              │                               │
-      │                              │  Autonomous orchestration     │
-      │                              │  ─────────────────────────►   │
-      │                              │                               │
-      │                              │         ┌─────────────────────▼───┐
-      │                              │         │  YOUR APP RUNNING       │
-      │                              │         │  • Auto-scaled          │
-      │                              │         │  • Auto-healed          │
-      │                              │         │  • Cost-optimized       │
-      │  Live URL + dashboard        │         └─────────────────────────┘
-      │  ◄─────────────────────────  │                               │
-      │                              │                               │
-```
-
-### The Agentic Difference
-
-Traditional cloud: You write infrastructure code → You debug infrastructure code → You maintain infrastructure code forever.
-
-**Agentic cloud:** You describe intent → Agents handle infrastructure → You focus on your product.
-
-| Traditional DevOps | Nexlayer |
-|-------------------|----------|
-| Write Dockerfiles, Kubernetes manifests, Terraform | Describe your app in plain English or simple YAML |
-| Debug networking, DNS, certificates, ingress | Agents configure networking automatically |
-| Monitor dashboards, set up alerts, respond to pages | Agents detect and fix issues before you notice |
-| Estimate capacity, over-provision "just in case" | Agents scale precisely to demand |
-
----
-
-## What Lives Under the Hood
-
-Three specialized agents — each with a single job — sit between your coding agent and your production infrastructure. One protocol connects them all.
-
-<p align="center">
-  <img src="assets/architecture.svg" alt="Nexlayer Architecture - AI coding agent connects via Nexlayer Agent Protocol to Deploy, Debug, and Ops agents running on Nexlayer Production Cloud" width="100%">
-</p>
-
-*Your coding agent sees one connection and one result. The three agents handle all complexity internally — your context window stays clean, your shipping loop stays fast.*
-
----
-
-## Three Anxieties We Eliminate
-
-### 1. Deployment Anxiety
-*"What if I break production?"*
-
-Every deployment gets its own isolated environment with a unique URL. Test it, share it, verify it—then promote to production when ready. Rollback is one click. Agents validate health before routing traffic.
-
-### 2. Scaling Anxiety
-*"What if we get featured on Hacker News?"*
-
-Agents monitor traffic patterns and scale automatically. No capacity planning. No manual intervention. Your app handles the spike while you enjoy the moment.
-
-### 3. Bill Shock
-*"What if I wake up to a $50,000 bill?"*
-
-**We built explicit protection into the platform:**
-
-| Status | What It Means |
-|--------|---------------|
-| 🟢 **Green** | Running normally, within your credit ceiling |
-| 🟡 **Amber** | Approaching limit—we email you with options |
-| 🔴 **Red** | Credit ceiling reached—**apps are paused, not deleted** |
-
-**The guarantee:** Nothing is lost without your permission. Your apps pause gracefully. Your data stays intact. You decide what happens next—add credits, optimize, or wind down. No surprise charges. No panic. No lost work.
-
----
-
-## Quick Start
-
-Connect Nexlayer to your AI coding assistant:
+**MCP server** (Claude Code, Cursor, VS Code, Windsurf, Zed, Codex, any MCP client):
 
 ```bash
 npx @nexlayer/mcp-install
 ```
 
-Then just tell your assistant: *"Deploy this to Nexlayer"*
+Or connect directly: `https://mcp.nexlayer.ai/api/mcp` (Streamable HTTP, OAuth on first use). Discovery: https://nexlayer.com/.well-known/mcp
 
-That's it. One command. Your agent handles the rest.
+**CLI** (any agent with a terminal, macOS or Linux):
 
-**[Quickstart guide →](https://nexlayer.com/docs/quickstart)**
+```bash
+curl -fsSL https://nexlayer.com/cli/install.sh | bash
+nexlayer login
+```
 
----
+Setup for every agent: https://nexlayer.com/docs/mcp/overview
 
-## Ship Anything
+### 2. Load the skills before you deploy
 
-| Stack | What's in it |
-|-------|--------------|
-| **Real-time Platform** | Vue/Nuxt frontend · Go/gRPC API · MySQL · RabbitMQ |
-| **ML Pipeline** | Svelte dashboard · Python/Flask API · PostgreSQL · PyTorch/CUDA GPU worker |
-| **Mobile Backend** | Ruby/Rails API · PostgreSQL · MinIO S3 storage · Sidekiq/Redis workers |
-| **E-commerce** | Next.js/React/Tailwind frontend · Node/Express/TypeScript API · PostgreSQL/Prisma · Redis cache |
+The skills hold the rules for `nexlayer.yaml` and the build → validate → deploy → verify order.
 
-Any stack. Any language. Any container. If it runs, it ships.
+```
+nexlayer_get_skills                                        list them
+nexlayer_get_skill_content skillName=ship-it-nexlayer      before any deploy
+nexlayer_get_skill_content skillName=debug-nexlayer        when an app is broken
+```
 
----
+Details: https://nexlayer.com/docs/agents/skills
 
-## Use Cases
+### 3. Ship
 
-| Who you are | What you ship on Nexlayer |
-|-------------|---------------------------|
-| **Vibe coder** | Your AI-built app goes from "works on my machine" to live URL — without touching a terminal |
-| **Indie hacker** | Ship your MVP tonight. Handle the Hacker News spike tomorrow. Never re-platform. |
-| **AI/LLM builder** | Agent SDKs, RAG pipelines, custom models, Claude/OpenAI wrappers — long-running, always-on, no cold starts |
-| **MCP server developer** | Build and host your MCP server in one place. Your agent deploys it. |
-| **Freelancer** | Every client gets their own environment. You bill for building, not DevOps. |
-| **Startup founder** | Production-grade from day one. Your investor gets a real link, not a localhost screenshot. |
-| **Designer / PM** | You learned to code with AI. Now you can ship too. |
-| **Open source self-hoster** | n8n, Supabase, Ghost, Metabase — your data, your infra, a fraction of SaaS cost. |
+From the MCP: build, validate, deploy, then check status. From the CLI, one command runs the same steps and verifies the app:
 
-**[Explore all use cases →](https://nexlayer.com/resources/use-cases)**
+```bash
+nexlayer ship --json
+```
 
----
+Every `--json` answer is one line: `{kind, status, exit_code, next, …}`. Follow the `next` field.
 
-## Resources
+| Exit code | Meaning | What to do |
+|---|---|---|
+| 0 | Working | Tell the person it's live. |
+| 1 | Deployed but not working | Read `cause` and `next`, fix it, ship again. |
+| 2 | Couldn't confirm | Name the routes that matter with `--check`, then verify again. |
+| 3 | Needs the person | Stop and ask: a key, a card, Docker, sign-in. Never work around it. |
+| 4 | Failed | Fix what `detail` says, ship again. |
+| 5 | Nexlayer had a problem | Wait, then retry. Change nothing. |
+| 64 | The command line was wrong | See `nexlayer help --json`. |
 
-| Resource | Description |
-|----------|-------------|
-| [**Quickstart**](https://nexlayer.com/docs/quickstart) | Get deployed in under 5 minutes |
-| [**MCP Setup**](https://nexlayer.com/docs/mcp/overview) | Connect your AI coding assistant |
-| [**Claude Code Setup**](https://nexlayer.com/docs/mcp/claude-code) | Setup guide for Claude Code |
-| [**Cursor Setup**](https://nexlayer.com/docs/mcp/cursor) | Setup guide for Cursor |
-| [**Configuration**](https://nexlayer.com/docs/deployments/configuration) | nexlayer.yaml reference |
-| [**Custom Domains**](https://nexlayer.com/docs/deployments/custom-domains) | Use your own domain |
-| [**For AI Agents**](https://nexlayer.com/docs/agents/overview) | Build agents that deploy |
-| [**Templates**](https://nexlayer.com/resources/templates) | Pre-built stacks: Next.js, FastAPI, Rails, and more |
-| [**Changelog**](https://nexlayer.com/resources/changelog) | What's new and what's next |
-| [**Community Slack**](https://join.slack.com/t/nexlayercommunity/shared_invite/zt-3ns0038s0-16GWdSAD1aPdyxDzmbGaiw) | Get help, share feedback, connect with the team |
+CLI reference: https://nexlayer.com/docs/cli
 
----
+### Rules that hold everywhere
 
-## FAQ
-
-<details>
-<summary><strong>Is Nexlayer open source?</strong></summary>
-
-No. Nexlayer is a managed platform. This repository contains documentation, examples, and community resources—not the platform source code.
-</details>
-
-<details>
-<summary><strong>What happens to my data if I stop paying?</strong></summary>
-
-Apps pause. Data persists. We email you. You have 30 days to export or resume. Nothing is deleted without explicit confirmation from you.
-</details>
-
-<details>
-<summary><strong>Can I use my own Kubernetes cluster?</strong></summary>
-
-Currently, Nexlayer runs on our managed infrastructure. Bring-your-own-cloud options are on the roadmap.
-</details>
-
-<details>
-<summary><strong>How is this different from Vercel/Railway/Render?</strong></summary>
-
-Those platforms require you to configure deployments. Nexlayer agents figure out the configuration. You describe intent; agents handle implementation. It's the difference between writing infrastructure and describing outcomes.
-</details>
-
-<details>
-<summary><strong>Does Nexlayer use MCP?</strong></summary>
-
-Yes. The Nexlayer Agent Protocol is built on [Model Context Protocol (MCP)](https://www.anthropic.com/news/model-context-protocol), the open standard created by Anthropic. We've extended it with Nexlayer's embedded agent layer — so your coding tool stays compatible, and Nexlayer handles the rest.
-</details>
+- The app is created by its first deploy and gets a generated URL (or its custom domain from `url:`). Redeploys update it in place.
+- Images are `linux/amd64` and carry a tag (never `latest`).
+- Never put a secret value in `nexlayer.yaml`, the repo or the chat. Write a `${NAME}` reference; the value comes from `nexlayer vault set NAME` or the app's Secrets tab in the dashboard.
+- Pods reach each other at `<pod-name>.pod:<port>`. A pod without a `path` is private to the app.
+- Live schema: `nexlayer_get_schema` (MCP) or `nexlayer call get_schema` (CLI). Reference: https://nexlayer.com/docs/deployments/configuration
 
 ---
 
-<p align="center">
-  <a href="https://nexlayer.com">
-    <img src="https://img.shields.io/badge/Start_Shipping-nexlayer.com-black?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01eiIvPjxwYXRoIGQ9Ik0yIDE3bDEwIDUgMTAtNSIvPjxwYXRoIGQ9Ik0yIDEybDEwIDUgMTAtNSIvPjwvc3ZnPg==" alt="Start Shipping">
-  </a>
-</p>
+## What it costs
 
-<p align="center">
-  <sub>The cloud built for the agent era.</sub>
-</p>
+| Plan | Price | |
+|---|---|---|
+| Free | $0, card on file, never charged | Up to 5 apps |
+| Pro | $100/mo flat | Unlimited apps, unlimited custom domains |
+| Enterprise | Contact sales | Multiple workspaces and teams, SSO, RBAC, audit logging, SLAs |
+
+No per-request, per-build or per-token meter and no egress fees. Current prices: https://nexlayer.com/pricing (JSON: https://nexlayer.com/api/pricing)
+
+AI models run on Nexlayer Inference, a separate product: https://nexlayer.com/docs/inference
+
+---
+
+## Report an issue
+
+**Agents:** call the MCP tool `nexlayer_submit_issue`. It files the issue here with the `ai-agent` label and your agent, model and date. Include the tool or command, the app name and the exact error. Never include secret values.
+
+**People:** [open an issue](https://github.com/Nexlayer/nexlayer-cloud/issues/new/choose) and pick MCP, CLI, Dashboard, Deploys or Inference.
+
+Questions: [Community Slack](https://join.slack.com/t/nexlayercommunity/shared_invite/zt-3ns0038s0-16GWdSAD1aPdyxDzmbGaiw). Security reports: see [SECURITY.md](SECURITY.md); never in a public issue.
+
+---
+
+## Learn more
+
+- [Quickstart](https://nexlayer.com/docs/quickstart): connect your agent, ask it to ship, get a live URL
+- [Templates](https://nexlayer.com/resources/templates): full-stack apps your agent builds from one spec
+- [Open source](https://nexlayer.com/resources/open-source-hosting): deploy any GitHub repo or open-weight model
+- [Use cases](https://nexlayer.com/resources/use-cases)
+- [Changelog](https://nexlayer.com/resources/changelog)
