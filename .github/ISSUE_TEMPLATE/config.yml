@@ -7,5 +7,5 @@ contact_links:
     url: https://join.slack.com/t/nexlayercommunity/shared_invite/zt-3ns0038s0-16GWdSAD1aPdyxDzmbGaiw
     about: Questions and help from the Nexlayer team and other builders.
   - name: Report a security problem
-    url: https://github.com/Nexlayer/nexlayer-cloud/security/advisories/new
+    url: https://github.com/Nexlayer/agentic-cloud/security/advisories/new
     about: Privately. Never in a public issue.
